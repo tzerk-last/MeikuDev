@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Channels are space-separated RGB so Tailwind's <alpha-value> works.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper: 252 252 253;
+  --raised: 255 255 255;
+  --ink: 16 17 20;
+  --muted: 82 86 95;
+  --faint: 110 115 125;
+  --rule: 228 228 231;
+  --accent: 79 70 194;
+  --stable: 22 121 84;
+  --beta: 155 105 12;
+}
+
+.dark {
+  --paper: 11 12 14;
+  --raised: 17 18 21;
+  --ink: 242 243 245;
+  --muted: 158 163 173;
+  --faint: 118 123 133;
+  --rule: 32 34 39;
+  --accent: 143 138 255;
+  --stable: 74 190 140;
+  --beta: 222 165 62;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset for the sticky header when jumping to an anchor. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* A single, consistent focus treatment across every interactive element. */
+  :where(a, button, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper rounded-sm;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.18);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* The hairline that carries the visual identity — same weight as the
+     connector strokes in the architecture diagram. */
+  .rule-t {
+    @apply border-t border-rule;
+  }
+
+  .link-underline {
+    @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-accent;
+  }
+}
+
+/* Respect the user's motion preference — no exceptions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Print / "Save as PDF"
+   The browser print pipeline emits real, selectable text, so the resulting PDF
+   is parseable by an ATS. Rasterising the DOM to an image would not be.
+   --------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  :root {
+    --paper: 255 255 255;
+    --raised: 255 255 255;
+    --ink: 0 0 0;
+    --muted: 55 55 55;
+    --faint: 90 90 90;
+    --rule: 200 200 200;
+    --accent: 40 40 40;
+    --stable: 40 40 40;
+    --beta: 40 40 40;
+  }
+
+  .dark {
+    --paper: 255 255 255;
+    --raised: 255 255 255;
+    --ink: 0 0 0;
+    --muted: 55 55 55;
+    --faint: 90 90 90;
+    --rule: 200 200 200;
+    --accent: 40 40 40;
+    --stable: 40 40 40;
+    --beta: 40 40 40;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    font-size: 10.5pt;
+    line-height: 1.42;
+  }
+
+  /* Controls and navigation carry no information on paper. */
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  /* Reveal the plain-text URLs that are icon-only on screen. */
+  [data-print='show'] {
+    display: block !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  section {
+    padding-top: 10pt !important;
+    padding-bottom: 0 !important;
+    break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+
+  li,
+  article {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #000 !important;
+  }
+
+  .animate-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
