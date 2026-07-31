@@ -37,11 +37,49 @@ export interface Distribution {
   status: 'stable' | 'beta' | 'in development';
   version?: string;
   href?: string;
+  /** Marketplace or registry the channel is listed on, e.g. "VS Code Marketplace". */
+  registry?: string;
+  /** One-line install command, e.g. 'npm install -g tabbuilder-cmd-develop'. */
+  install?: string;
+  /** Commands the channel exposes, e.g. ['tabbuilder new', 'tabbuilder doctor']. */
+  commands?: string[];
+}
+
+/**
+ * Keys into the icon map in DeveloperPlatform.tsx. Named rather than imported so
+ * this file stays free of React and lucide — it is data, not markup.
+ */
+export type FeatureIcon =
+  | 'scaffold'
+  | 'cli'
+  | 'vscode'
+  | 'jetbrains'
+  | 'templates'
+  | 'architecture'
+  | 'dx'
+  | 'cross-platform';
+
+export interface Feature {
+  icon: FeatureIcon;
+  label: string;
+}
+
+/**
+ * One line of a scripted terminal session. `kind` drives both the colour and
+ * whether the line is typed character by character or revealed whole.
+ */
+export interface TerminalLine {
+  kind: 'command' | 'output' | 'success' | 'label' | 'choice';
+  text: string;
+  /** For `choice` lines: renders as the selected option. */
+  selected?: boolean;
 }
 
 export interface Product {
   name: string;
   tagline: string;
+  /** What the product does for the user. One paragraph, sits under the tagline. */
+  summary?: string;
   /** The user-facing problem, in plain terms. */
   problem: string;
   /** How it is put together. Two or three sentences, no adjectives. */
@@ -50,6 +88,10 @@ export interface Product {
   highlights: string[];
   tech: string[];
   distribution: Distribution[];
+  /** Capability grid. Rendered only when present. */
+  features?: Feature[];
+  /** Scripted terminal session, replayed on scroll. Rendered only when present. */
+  terminal?: TerminalLine[];
   metrics?: Metric[];
   repo?: string;
   note?: string;
@@ -116,6 +158,8 @@ export const products: Product[] = [
   {
     name: 'TabBuilder',
     tagline: 'Project generator for VS Code, the terminal and JetBrains IDEs',
+    summary:
+      'TabBuilder generates production-ready projects rather than empty folders: clean architecture with the layers already separated, tooling configured out of the box, a folder structure that holds up as the project grows, and current best practices applied by default. Pick a framework and the result is a codebase you can commit to on the first run.',
     problem:
       'Starting a project means the same scaffolding every time — directory layout, config, entry points. Editor ecosystems make it worse: tooling written for one IDE has to be rebuilt from scratch for the next, so the same generator gets written three times and drifts apart three ways.',
     architecture:
@@ -138,15 +182,53 @@ export const products: Product[] = [
       'monorepo',
     ],
     distribution: [
-      { channel: 'VS Code extension', status: 'stable', version: 'v3.2' },
-      { channel: 'CLI (npm)', status: 'stable' },
-      { channel: 'JetBrains plugin', status: 'beta' },
+      {
+        channel: 'VS Code extension',
+        status: 'stable',
+        version: 'v3.2',
+        registry: 'VS Code Marketplace',
+        href: 'https://marketplace.visualstudio.com/items?itemName=wenjin.tabbuilder-pro',
+      },
+      {
+        channel: 'JetBrains plugin',
+        status: 'beta',
+        registry: 'JetBrains Marketplace',
+        href: 'https://plugins.jetbrains.com/plugin/32779-tabbuilder',
+      },
+      {
+        channel: 'CLI (npm)',
+        status: 'stable',
+        registry: 'npm',
+        href: 'https://www.npmjs.com/package/tabbuilder-cmd-develop',
+        install: 'npm install -g tabbuilder-cmd-develop',
+        commands: ['tabbuilder new', 'tabbuilder doctor', 'tabbuilder templates', 'tabbuilder info'],
+      },
     ],
-    // metrics: [
-    //   { label: 'Installs', value: '—' },
-    //   { label: 'Weekly downloads', value: '—' },
-    //   { label: 'Stars', value: '—' },
-    // ],
+    features: [
+      { icon: 'scaffold', label: 'Rapid scaffolding' },
+      { icon: 'cli', label: 'CLI support' },
+      { icon: 'vscode', label: 'VS Code extension' },
+      { icon: 'jetbrains', label: 'JetBrains plugin' },
+      { icon: 'templates', label: 'Reusable templates' },
+      { icon: 'architecture', label: 'Modern architecture' },
+      { icon: 'dx', label: 'Developer experience' },
+      { icon: 'cross-platform', label: 'Cross platform' },
+    ],
+    terminal: [
+      { kind: 'command', text: 'npm install -g tabbuilder-cmd-develop' },
+      { kind: 'success', text: 'Packages installed' },
+      { kind: 'command', text: 'tabbuilder new' },
+      { kind: 'label', text: 'Choose framework' },
+      { kind: 'choice', text: 'React', selected: true },
+      { kind: 'choice', text: 'Angular' },
+      { kind: 'choice', text: 'Vue' },
+      { kind: 'choice', text: 'Next.js' },
+      { kind: 'choice', text: 'Node.js' },
+      { kind: 'choice', text: 'Laravel' },
+      { kind: 'choice', text: '.NET' },
+      { kind: 'choice', text: 'Flutter' },
+      { kind: 'success', text: 'Project created successfully' },
+    ],
     note: '11 frameworks across 5 languages.',
   },
 ];
@@ -182,7 +264,7 @@ export const stack: StackGroup[] = [
       'Monorepos',
     ],
   },
-  { group: 'Frontend', items: ['React', 'Blazor'] },
+  { group: 'Frontend', items: ['React', 'Blazor','angular'] },
 ];
 
 export const education: Education[] = [
@@ -226,7 +308,7 @@ export const resumeFile = {
  */
 export const sections = [
   { id: 'about', label: 'about' },
-  { id: 'published-software', label: 'published-software', nav: 'software' },
+  { id: 'developer-platform', label: 'developer-platform', nav: 'platform' },
   { id: 'architecture', label: 'architecture' },
   { id: 'projects', label: 'projects', nav: 'projects' },
   { id: 'stack', label: 'stack', nav: 'stack' },

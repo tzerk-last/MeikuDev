@@ -1,6 +1,6 @@
 import { Header, SkipLink } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { PublishedSoftware } from '@/components/PublishedSoftware';
+import { DeveloperPlatform } from '@/components/DeveloperPlatform';
 import {
   About,
   Architecture,
@@ -19,7 +19,7 @@ export default function Page() {
       <main id="main" className="mx-auto max-w-prose px-5">
         <Hero />
         <About />
-        <PublishedSoftware />
+        <DeveloperPlatform />
         <Architecture />
         <Projects />
         <Stack />

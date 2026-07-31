@@ -50,9 +50,14 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'none' },
         },
+        caret: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
       },
       animation: {
         enter: 'enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        caret: 'caret 1s steps(1, end) infinite',
       },
     },
   },

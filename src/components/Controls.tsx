@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Moon, Printer, Share2, Sun } from 'lucide-react';
-
-const BUTTON =
-  'inline-flex items-center gap-1.5 rounded-md border border-rule px-2.5 py-1.5 font-mono text-2xs uppercase tracking-[0.08em] text-muted transition-colors duration-150 hover:border-ink hover:text-ink';
+import { BUTTON } from './primitives';
 
 /**
  * Resolves the initial theme the same way the pre-hydration script in the

@@ -17,11 +17,13 @@ interface SectionProps {
   title: string;
   eyebrow: string;
   children: ReactNode;
+  /** One line under the heading. Omitted sections read exactly as before. */
+  subtitle?: string;
   /** Suppresses the top hairline on the first section after the hero. */
   seamless?: boolean;
 }
 
-export function Section({ id, title, eyebrow, children, seamless }: SectionProps) {
+export function Section({ id, title, eyebrow, children, subtitle, seamless }: SectionProps) {
   return (
     <section
       id={id}
@@ -33,11 +35,22 @@ export function Section({ id, title, eyebrow, children, seamless }: SectionProps
         <h2 id={`${id}-heading`} className="text-lg font-semibold tracking-tight">
           {title}
         </h2>
+        {subtitle ? (
+          <p className="mt-1 max-w-xl text-[0.9375rem] leading-relaxed text-muted">{subtitle}</p>
+        ) : null}
       </header>
       {children}
     </section>
   );
 }
+
+/**
+ * The one button treatment on the site: hairline pill, utility face, border and
+ * text darken together on hover. Shared so the controls and the marketplace
+ * links cannot drift apart.
+ */
+export const BUTTON =
+  'inline-flex items-center gap-1.5 rounded-md border border-rule px-2.5 py-1.5 font-mono text-2xs uppercase tracking-[0.08em] text-muted transition-colors duration-150 hover:border-ink hover:text-ink';
 
 const STATUS_STYLES = {
   stable: 'text-stable',
