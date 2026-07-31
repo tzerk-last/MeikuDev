@@ -165,13 +165,13 @@ export const projects: Project[] = [
 ];
 
 export const stack: StackGroup[] = [
-  { group: 'Languages', items: ['C#', 'JavaScript', 'PHP', 'SQL', 'Kotlin'] },
+  { group: 'Languages', items: ['C#', 'JavaScript', 'PHP', 'Kotlin'] },
   {
     group: 'Backend',
     items: ['ASP.NET Core', 'Entity Framework Core', 'Laravel', 'Node.js', 'REST APIs', 'JWT'],
   },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL'] },
-  { group: 'Infrastructure', items: ['Docker', 'Linux', 'Git', 'VPS administration over SSH'] },
+  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'SQL'] },
+  { group: 'Infrastructure', items: ['Docker', 'Linux', 'Git', ] },
   {
     group: 'Developer tooling',
     items: [
@@ -187,7 +187,7 @@ export const stack: StackGroup[] = [
 
 export const education: Education[] = [
   {
-    credential: 'BSc Systems Engineering',
+    credential: ' Systems Engineering',
     institution: 'Tecnológico de Antioquia',
     location: 'Medellín, Colombia',
     period: 'From 08/2026',
