@@ -244,10 +244,21 @@ export const projects: Project[] = [
     ],
     tech: ['Laravel', 'PHP', 'JWT', 'PostgreSQL', 'Docker', 'stancl/tenancy'],
   },
+  {
+    name: 'KARA',
+    tagline: 'Local-first personal AI assistant',
+    role: 'Design and development',
+    highlights: [
+      'Built a model router in Python that tries a local model first and only reaches a cloud provider when the privacy policy, the daily budget and past results for that kind of task allow it.',
+      'Put every tool action with side effects behind a single security gate that classifies it by risk, asks for human approval on high-risk actions and records the decision in an audit log.',
+      'Designed persistent memory on async SQLAlchemy and SQLite, exposed through a CLI and a FastAPI service, with a pytest suite that runs without model weights or API keys.',
+    ],
+    tech: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Pydantic', 'MLX', 'pytest'],
+  },
 ];
 
 export const stack: StackGroup[] = [
-  { group: 'Languages', items: ['C#', 'JavaScript', 'PHP', 'Kotlin'] },
+  { group: 'Languages', items: ['C#', 'JavaScript', 'PHP', 'Python', 'Kotlin'] },
   {
     group: 'Backend',
     items: ['ASP.NET Core', 'Entity Framework Core', 'Laravel', 'Node.js', 'REST APIs', 'JWT'],
